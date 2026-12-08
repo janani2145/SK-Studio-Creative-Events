@@ -1,6 +1,6 @@
 
 export default function sitemap() {
-  const baseUrl = "https://skcreativeevents.com";
+  const baseUrl = "https://www.skcreativeevents.com";
 
   return [
     {

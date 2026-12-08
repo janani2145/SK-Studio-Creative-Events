@@ -5,6 +5,6 @@ export default function robots() {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://skcreativeevents.com/sitemap.xml",
+    sitemap: "https://www.skcreativeevents.com/sitemap.xml",
   };
 }
