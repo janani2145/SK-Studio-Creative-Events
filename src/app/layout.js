@@ -14,30 +14,54 @@ const manrope = localFont({
   src: [{ path: "./fonts/manrope-latin-wght-normal.woff2", weight: "200 800", style: "normal" }],
 });
 
+
 export const metadata = {
-  // Set NEXT_PUBLIC_SITE_URL to the live domain (eg. https://skcreativeevents.in) when deploying
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ||
+      "https://skcreativeevents.com"
+  ),
+
   title: {
     default: `${brand.fullName} | Birthday & Event Decoration in ${brand.city}`,
     template: `%s | ${brand.name}`,
   },
+
   description:
-    "Theme birthday decoration, wedding stages, balloon arches, catering, photography, DJ and more in Chennai. One team for your whole celebration.",
+    "Theme birthday decorations, wedding stage decoration, balloon arches, catering, photography and DJ services in Chennai. Make every celebration special with SK Creative Events.",
+
   keywords: [
+    "SK Creative Events",
     "birthday decoration Chennai",
-    "first birthday theme decoration",
+    "event planners Chennai",
+    "first birthday decoration",
     "balloon decoration Chennai",
-    "wedding stage decoration",
-    "event management Chennai",
-    "SK Creative Events", "birthday decoration Kodambakkam", "birthday decoration Chennai 600083",
+    "wedding stage decoration Chennai",
+    "birthday decoration Ashok Nagar",
   ],
+
   openGraph: {
-    title: brand.fullName,
+    title: `${brand.fullName} | Event Decoration in Chennai`,
     description: brand.tagline,
+    url: "https://skcreativeevents.com",
+    siteName: brand.fullName,
+    locale: "en_IN",
     type: "website",
-    images: [{ url: "/images/birthdays/birthday-17.jpg" }],
+    images: [
+      {
+        url: "/images/birthdays/birthday-17.jpg",
+        width: 1200,
+        height: 630,
+        alt: "SK Creative Events birthday decoration",
+      },
+    ],
+  },
+
+  robots: {
+    index: true,
+    follow: true,
   },
 };
+
 
 export const viewport = {
   themeColor: "#131210",
