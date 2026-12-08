@@ -68,8 +68,8 @@ export const contact = {
   whatsapp: "918939734391",
   whatsappMessage: "Hi SK Creative Events! I'd like to plan a celebration. Can we talk?",
   email: "", // TODO: email irundha podunga (empty na site la kaattadhu)
-  address: "No 7/4 8th Cross Street Dr.Subburayan Nagar Kodambakkam Chennai-600083",
-  mapQuery: "No 7/4 8th Cross Street Dr.Subburayan Nagar Kodambakkam Chennai-600083",
+  address: "No. 31/16, 13th Street, Ashok Nagar, Chennai - 600083, Tamil Nadu, India",
+  mapQuery: "No. 31/16, 13th Street, Ashok Nagar, Chennai, Tamil Nadu 600083, India",
   hours: "Every day, 9 am to 9 pm",
   socials: {
     instagram: "https://www.instagram.com/sk.creative.events/",
@@ -81,10 +81,14 @@ export const contact = {
 export const whatsappLink = (message = contact.whatsappMessage) =>
   `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(message)}`;
 
+// Use exact coordinates when available, otherwise fall back to the address text
+const mapTarget = () => contact.mapQuery;
+
 export const mapEmbedUrl = () =>
-  `https://maps.google.com/maps?q=${encodeURIComponent(contact.mapQuery)}&z=14&output=embed`;
+  `https://maps.google.com/maps?q=${encodeURIComponent(mapTarget())}&z=17&output=embed`;
+
 export const mapLinkUrl = () =>
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.mapQuery)}`;
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapTarget())}`;
 
 /* ---------- Single-page navigation (section ids on the home page) ---------- */
 export const navLinks = [

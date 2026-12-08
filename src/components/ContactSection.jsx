@@ -59,39 +59,47 @@ export default function ContactSection() {
             ))}
           </ul>
 
-          {/* Map card */}
-          <div className="relative mt-3 min-h-[260px] flex-1 overflow-hidden rounded-2xl bg-pitch-2 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.4)] ring-1 ring-ink/10">
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 grid place-items-center [background-image:linear-gradient(var(--color-pitch-3)_1px,transparent_1px),linear-gradient(90deg,var(--color-pitch-3)_1px,transparent_1px)] [background-size:32px_32px]"
-            >
-              <MapPin className="h-8 w-8 text-gold" />
-            </div>
-            <iframe
-              title={`Map showing ${contact.address}`}
-              src={mapEmbedUrl()}
-              className="absolute inset-0 h-full w-full border-0"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
-            <div className="absolute inset-x-3 bottom-3 flex items-center gap-3 rounded-xl bg-pitch/90 p-3 ring-1 ring-gold/30 backdrop-blur-md">
-              <MapPin className="h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
-              <p className="min-w-0 flex-1 text-xs leading-snug text-ivory/85">
-                {contact.address}
-                <span className="mt-0.5 block text-smoke">{contact.hours}</span>
-              </p>
-              <a
-                href={mapLinkUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Get directions in Google Maps"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold text-pitch transition-colors hover:bg-gold-soft"
-              >
-                <Navigation className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
+      {/* Map card */}
+<div className="relative mt-3 min-h-[260px] flex-1 overflow-hidden rounded-2xl bg-ivory shadow-[0_10px_30px_-18px_rgba(0,0,0,0.35)] ring-1 ring-ink/5">
+  <div
+    aria-hidden="true"
+    className="absolute inset-0 grid place-items-center bg-ivory"
+  >
+    <MapPin className="h-8 w-8 text-gold" />
+  </div>
+
+<iframe
+  title={`Map showing ${contact.address}`}
+  src={mapEmbedUrl()}
+  className="absolute inset-0 h-full w-full border-0 [filter:grayscale(0.6)_brightness(1.07)_contrast(1.05)]"
+  loading="lazy"
+  referrerPolicy="no-referrer-when-downgrade"
+  allowFullScreen
+/>
+
+  {/* Warm ivory tint so the map matches the cream tiles above */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 bg-ivory mix-blend-multiply"
+  />
+
+  <div className="absolute inset-x-3 bottom-3 flex items-center gap-3 rounded-xl bg-pitch/90 p-3 ring-1 ring-gold/30 backdrop-blur-md">
+    <MapPin className="h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
+    <p className="min-w-0 flex-1 text-xs leading-snug text-ivory/85">
+      {contact.address}
+      <span className="mt-0.5 block text-smoke">{contact.hours}</span>
+    </p>
+    <a
+      href={mapLinkUrl()}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Get directions in Google Maps"
+      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold text-pitch transition-colors hover:bg-gold-soft"
+    >
+      <Navigation className="h-4 w-4" aria-hidden="true" />
+    </a>
+  </div>
+</div>
         </div>
 
         {/* Right: form */}
